@@ -92,8 +92,8 @@ tr.new td{background:rgba(251,191,36,.14);font-weight:700;color:#fde68a}
 tr.in td:first-child{padding-left:26px;color:var(--mute)}
 .tip{font-size:14px;color:var(--mute);border:1px dashed var(--line);border-radius:12px;padding:10px 14px;margin-bottom:12px}
 /* quiz */
-.bar{display:flex;justify-content:space-between;align-items:center;gap:10px;font-size:13px;color:var(--mute);flex-wrap:wrap;margin-bottom:8px}
-.timer{font-family:Consolas,monospace;background:#050817;color:var(--gold);padding:3px 9px;border-radius:7px;border:1px solid var(--line);font-size:14px}
+.bar{display:flex;justify-content:space-between;align-items:center;gap:10px;font-size:13px;color:var(--mute);flex-wrap:wrap;margin-bottom:8px}.bar>span{white-space:nowrap}
+.timer{display:inline-block;min-width:6.2ch;text-align:center;white-space:nowrap;font-variant-numeric:tabular-nums;font-family:Consolas,Menlo,monospace;background:#050817;color:var(--gold);padding:3px 9px;border-radius:7px;border:1px solid var(--line);font-size:14px}
 .prog{height:8px;background:#232c5c;border-radius:5px;overflow:hidden;margin-bottom:16px}
 .prog i{display:block;height:100%;background:linear-gradient(90deg,var(--cc),var(--gold));transition:width .4s;border-radius:5px}
 .q{font-size:19px;font-weight:700;margin:0 0 14px;text-wrap:pretty}
@@ -201,7 +201,7 @@ const same=x=>!x.en||x.zh===x.en;
 const B=x=>same(x)?x.zh:`${x.zh}<span class="en">${x.en}</span>`;      // block: English on its own line
 const I=x=>same(x)?x.zh:`${x.zh} <span class="en-i">${x.en}</span>`;   // inline
 const T=(zh,en)=>`${zh} <small>${en}</small>`;
-const fmt=s=>s>=60?Math.floor(s/60)+'m'+String(Math.round(s%60)).padStart(2,'0')+'s':(Math.round(s*10)/10)+'s';
+const fmt=s=>{s=Math.round(s*10)/10;if(s>=60){const m=Math.floor(s/60),r=Math.floor(s%60);return m+'m'+String(r).padStart(2,'0')+'s';}return s.toFixed(1)+'s';};
 const rec=(no,id)=>(S[no]&&S[no][id])||null;
 const passedL=(ch,l)=>{const r=rec(ch.no,l.id);return !!r&&r.best>=l.need;};
 const passedF=ch=>{const r=rec(ch.no,'F');return !!r&&r.best>=ch.final.need;};
