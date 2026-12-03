@@ -209,7 +209,7 @@ button,.chcard,summary{touch-action:manipulation;-webkit-tap-highlight-color:tra
 <div class="wrap"><header>
  <div class="brand"><div><h1 id="h1">投资要装的子弹</h1><div class="tag" id="tagl">一关一个词，用故事学会看财报 · Learn to read earnings reports, one word and one story at a time</div></div></div>
  <div class="mag"><div class="lab"><span>已装子弹 <span class="en-i">Bullets loaded</span></span><b id="bc"></b></div><div class="bl" id="bl"></div></div>
- <div class="ver">版本 Version 25 · 2026-12-04 03:39</div>
+ <div class="ver">版本 Version 26 · 2026-12-04 03:53</div>
 </header></div>
 <nav><div id="tabs"></div></nav>
 <div class="wrap"><main id="view"></main></div>
@@ -256,8 +256,10 @@ const $=s=>document.querySelector(s);
 const view=()=>$('#view');
 const same=x=>!x.en||x.zh===x.en;
 const NB=s=>String(s).replace(/([\u2460-\u2473])(\u00a0?)([^\s<\u2460-\u2473、，。：；！？,.;:!?（）()「」]*)/g,(m,c,sp,w)=>`<span class="nw"><span class="cn">${c.charCodeAt(0)-0x245F}</span>${sp}${w}</span>`);
-const B=x=>NB(same(x)?x.zh:`${x.zh}<span class="en">${x.en}</span>`);      // block: English on its own line
-const I=x=>NB(same(x)?x.zh:`${x.zh} <span class="en-i">${x.en}</span>`);   // inline
+// English lines carry no circle: the number becomes a plain digit (table row labels drop it, see ctxTable).
+const EN=s=>String(s).replace(/[\u2460-\u2473]/g,c=>String(c.charCodeAt(0)-0x245F));
+const B=x=>same(x)?NB(x.zh):`${NB(x.zh)}<span class="en">${EN(x.en)}</span>`;      // block: English on its own line
+const I=x=>same(x)?NB(x.zh):`${NB(x.zh)} <span class="en-i">${EN(x.en)}</span>`;   // inline
 const T=(zh,en)=>`${zh} <small>${en}</small>`;
 const fmt=s=>{s=Math.round(s*10)/10;if(s>=60){const m=Math.floor(s/60),r=Math.floor(s%60);return m+'m'+String(r).padStart(2,'0')+'s';}return s.toFixed(1)+'s';};
 const rec=(no,id)=>(S[no]&&S[no][id])||null;
@@ -350,7 +352,7 @@ function lesson(ch,l){const i=ch.lessons.indexOf(l),r=rec(ch.no,l.id);
  <div class="card hero"><b>${B({zh:`准备好了吗？${nq(l)} 题，答对 ${l.need} 题过关。`,en:`Ready? ${nq(l)} questions — get ${l.need} right to pass.`})}</b>${r?`<div class="en-i" style="margin-top:4px">${T('最好成绩','Best')} ${r.best}/${nq(l)}</div>`:''}
  <div><button class="btn" id="st">${T('开始小测','Start quiz')}</button><button class="btn ghost" id="bk">${T('回到地图','Back to map')}</button></div></div></div>`;
  $('#st').onclick=()=>start(ch,l,false);$('#bk').onclick=()=>go(ch.no);countUp();}
-function ctxTable(c,cols,rws){const keep=j=>!cols||cols.includes(j);return `<div class="card"><b>${B(c.title)}</b><div class="tw"><table style="margin-top:8px">${c.head?'<tr>'+c.head.map((h,i)=>(!i||keep(i-1))?`<th class="${i?'r':''}">${B(h)}</th>`:'').join('')+'</tr>':''}${c.rows.filter((r,i)=>!rws||rws.includes(i)).map((r,n)=>`<tr><td>${B(rws?{zh:r.label.zh.replace(/^[①-⑩]/,CIRC[n]),en:r.label.en.replace(/^[①-⑩]/,CIRC[n])}:r.label)}</td>${r.vals.map((x,j)=>keep(j)?`<td class="r">${B(x)}</td>`:'').join('')}</tr>`).join('')}</table></div>${c.note?`<div class="tip" style="margin:12px 0 0">📌 ${B(c.note)}</div>`:''}</div>`;}
+function ctxTable(c,cols,rws){const keep=j=>!cols||cols.includes(j);return `<div class="card"><b>${B(c.title)}</b><div class="tw"><table style="margin-top:8px">${c.head?'<tr>'+c.head.map((h,i)=>(!i||keep(i-1))?`<th class="${i?'r':''}">${B(h)}</th>`:'').join('')+'</tr>':''}${c.rows.filter((r,i)=>!rws||rws.includes(i)).map((r,n)=>`<tr><td>${B({zh:rws?r.label.zh.replace(/^[①-⑩]/,CIRC[n]):r.label.zh,en:(r.label.en||'').replace(/^[①-⑩][\u00a0 ]?/,'')})}</td>${r.vals.map((x,j)=>keep(j)?`<td class="r">${B(x)}</td>`:'').join('')}</tr>`).join('')}</table></div>${c.note?`<div class="tip" style="margin:12px 0 0">📌 ${B(c.note)}</div>`:''}</div>`;}
 function bossIntro(ch){const f=ch.final,r=rec(ch.no,'F');
  view().innerHTML=`<div class="fade"><div class="card hero res"><div style="font-size:54px">⚔️</div><h2>${B({zh:'通关考试',en:'Final exam'})}</h2>
  <p>${B({zh:`${nq(f)} 题，把这一章的词混在一起考。答对 ${f.need} 题通关，全对拿三颗星。`,en:`${nq(f)} questions mixing every word in this chapter. Get ${f.need} right to clear it; a perfect score earns three stars.`})}</p>
