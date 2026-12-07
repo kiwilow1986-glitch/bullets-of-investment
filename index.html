@@ -214,7 +214,7 @@ button,.chcard,summary{touch-action:manipulation;-webkit-tap-highlight-color:tra
 <div class="wrap"><header>
  <div class="brand"><div><h1 id="h1">投资要装的子弹</h1><div class="tag" id="tagl">一关一个词，用故事学会看财报 · Learn to read earnings reports, one word and one story at a time</div></div></div>
  <div class="mag"><div class="lab"><span>已装子弹 <span class="en-i">Bullets loaded</span></span><b id="bc"></b></div><div class="bl" id="bl"></div></div>
- <div class="ver">版本 Version 38 · 2026-12-07 17:42</div>
+ <div class="ver">版本 Version 40 · 2026-12-07 21:50</div>
 </header></div>
 <nav><div id="tabs"></div></nav>
 <div class="wrap"><main id="view"></main></div>
@@ -792,11 +792,11 @@ function glossary(){const d=document.createElement('div');d.className='gloss';co
   return `<h3 class="seah">${T('第 '+cn(ch)+' 章','Chapter '+cn(ch))} · ${B(ch.title)}</h3>${ws.map(w=>`<div class="card gw"><b>${w.ab||''}</b>${w.full&&w.full.zh!==w.ab?` <span class="en-i">${w.full.zh}</span>`:''}<p>${B(w.name)}</p>${w.app?`<div class="appw">📱 ${w.app}</div>`:''}</div>`).join('')}`;}).join('');
  d.innerHTML=`<div class="gin"><div class="ghead"><b>📖 ${T('弹药库','Glossary')}</b><button class="btn ghost" id="gx">✕ ${T('关闭','Close')}</button></div>${body||`<p class="note">${T('过了关的词，会出现在这里。','Words from stages you clear will appear here.')}</p>`}</div>`;
  document.body.appendChild(d);d.querySelector('#gx').onclick=()=>d.remove();d.onclick=e=>{if(e.target===d)d.remove();};}
-function drawTabs(){const other=SEA===1?2:1;$('#tabs').innerHTML=`<button class="tab ${V.tab==='home'?'on':''}" data-t="home" style="--tc:#eef1ff" title="开始 Start">🏠</button><button class="tab" data-g="1" style="--tc:#fbbf24" title="弹药库 Glossary">📖</button><button class="tab sea" data-s="${other}" style="--tc:#fbbf24" title="${SEAS[other].zh}">${other===2?'第二季 ▶':'◀ 第一季'}</button>`+
+function drawTabs(){const other=SEA===1?2:1;$('#tabs').innerHTML=`<button class="tab ${V.tab==='home'?'on':''}" data-t="home" style="--tc:#eef1ff" title="开始 Start">🏠</button><button class="tab sea" data-s="${other}" style="--tc:#fbbf24" title="${SEAS[other].zh}">${other===2?'第二季 ▶':'◀ 第一季'}</button>`+
  CH.filter(c=>seaOf(c)===SEA).map(ch=>`<button class="tab ${V.tab===ch.no?'on':''} ${passedF(ch)?'done':''} ${openCh(ch)?'':'soon'}" data-t="${ch.no}" style="--tc:${colOf(ch)}" title="${ch.title.zh}">${cn(ch)}${openCh(ch)?'':'🔒'}</button>`).join('')+
  SOON.filter(s=>seaOf(s)===SEA).map(s=>`<button class="tab soon ${V.tab===s.no?'on':''}" data-t="${s.no}" style="--tc:${colOf(s)}" title="${s.title.zh}">${cn(s)}🔒</button>`).join('');
  const tb=$('#tabs'),on=tb.querySelector('.tab.on');if(on&&tb.clientWidth)tb.scrollLeft=on.offsetLeft-tb.clientWidth/2+on.clientWidth/2;}
-$('#tabs').onclick=e=>{const b=e.target.closest('.tab');if(!b)return;if(b.dataset.g)return glossary();if(b.dataset.s){SEA=+b.dataset.s;const f=CH.find(c=>seaOf(c)===SEA)||SOON.find(s=>seaOf(s)===SEA);return go(f?f.no:'home');}const t=b.dataset.t;go(t==='home'?'home':+t);};
+$('#tabs').onclick=e=>{const b=e.target.closest('.tab');if(!b)return;if(b.dataset.s){SEA=+b.dataset.s;const f=CH.find(c=>seaOf(c)===SEA)||SOON.find(s=>seaOf(s)===SEA);return go(f?f.no:'home');}const t=b.dataset.t;go(t==='home'?'home':+t);};
 function go(tab,screen,lesson){clearInterval(tick);run=null;V={tab,screen:screen||'map',lesson:lesson||null};render();toTop();}
 const COMPS=()=>COMP?COMP.groups.flatMap((g,gi)=>g.cos.map(c=>Object.assign({gi},c))):[];
 // Six small buttons, one per company: name + share price. Tap one to open only that company's file.
@@ -932,7 +932,11 @@ function bossIntro(ch){const f=ch.final,r=rec(ch.no,'F');
  $('#st').onclick=()=>start(ch,f,true);$('#bk').onclick=()=>go(ch.no);}
 
 // On a phone, jump to just under the header so the question is on screen straight away.
-function toTop(){const n=document.querySelector('nav');window.scrollTo(0,(innerWidth<=560&&V.tab!=='home'&&n)?n.offsetTop:0);}
+// Always go to the very top of the page (Kiwi, 7 Dec). Done twice so iPhone Safari doesn't keep the old position after the page redraws.
+// Chapter pages: the very top of the page. Quiz questions: the top of the quiz, just under the sticky chapter bar.
+// The bar is sticky, so its own offsetTop can't be used (it moves with the scroll); the page area below it is used instead.
+function toTop(){const quiz=!!run;const y=()=>{if(!quiz)return 0;const v=$('#view'),n=document.querySelector('nav');return Math.max(0,v.getBoundingClientRect().top+window.scrollY-(n?n.offsetHeight:0)-8);};
+ const up=()=>{const t=y();window.scrollTo({top:t,left:0,behavior:'instant'});if(!quiz){document.documentElement.scrollTop=0;document.body.scrollTop=0;}};up();requestAnimationFrame(up);setTimeout(up,60);}
 // Numbers in the final chapter's tables roll up from zero when the stage opens.
 function countUp(){if(!view().classList.contains('grand')||(window.matchMedia&&matchMedia('(prefers-reduced-motion:reduce)').matches))return;
  view().querySelectorAll('td.r').forEach((td,i)=>{if(td.children.length)return;const s=td.textContent,m=s.match(/^([^\d]*?)(\d[\d,]*(?:\.\d+)?)(.*)$/);if(!m)return;const to=parseFloat(m[2].replace(/,/g,'')),dec=(m[2].split('.')[1]||'').length,comma=m[2].includes(',');if(!isFinite(to))return;
