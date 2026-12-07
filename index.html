@@ -214,7 +214,7 @@ button,.chcard,summary{touch-action:manipulation;-webkit-tap-highlight-color:tra
 <div class="wrap"><header>
  <div class="brand"><div><h1 id="h1">投资要装的子弹</h1><div class="tag" id="tagl">一关一个词，用故事学会看财报 · Learn to read earnings reports, one word and one story at a time</div></div></div>
  <div class="mag"><div class="lab"><span>已装子弹 <span class="en-i">Bullets loaded</span></span><b id="bc"></b></div><div class="bl" id="bl"></div></div>
- <div class="ver">版本 Version 40 · 2026-12-07 21:50</div>
+ <div class="ver">版本 Version 41 · 2026-12-07 22:15</div>
 </header></div>
 <nav><div id="tabs"></div></nav>
 <div class="wrap"><main id="view"></main></div>
@@ -792,11 +792,23 @@ function glossary(){const d=document.createElement('div');d.className='gloss';co
   return `<h3 class="seah">${T('第 '+cn(ch)+' 章','Chapter '+cn(ch))} · ${B(ch.title)}</h3>${ws.map(w=>`<div class="card gw"><b>${w.ab||''}</b>${w.full&&w.full.zh!==w.ab?` <span class="en-i">${w.full.zh}</span>`:''}<p>${B(w.name)}</p>${w.app?`<div class="appw">📱 ${w.app}</div>`:''}</div>`).join('')}`;}).join('');
  d.innerHTML=`<div class="gin"><div class="ghead"><b>📖 ${T('弹药库','Glossary')}</b><button class="btn ghost" id="gx">✕ ${T('关闭','Close')}</button></div>${body||`<p class="note">${T('过了关的词，会出现在这里。','Words from stages you clear will appear here.')}</p>`}</div>`;
  document.body.appendChild(d);d.querySelector('#gx').onclick=()=>d.remove();d.onclick=e=>{if(e.target===d)d.remove();};}
-function drawTabs(){const other=SEA===1?2:1;$('#tabs').innerHTML=`<button class="tab ${V.tab==='home'?'on':''}" data-t="home" style="--tc:#eef1ff" title="开始 Start">🏠</button><button class="tab sea" data-s="${other}" style="--tc:#fbbf24" title="${SEAS[other].zh}">${other===2?'第二季 ▶':'◀ 第一季'}</button>`+
+// ---- Background music (music.mp3, beside index.html). Starts on the first tap anywhere (iPhone needs a tap before sound),
+// loops with no gap (Web Audio, silent edges trimmed), 🎵 button turns it on/off and the choice is remembered.
+const MUS={ctx:null,buf:null,src:null,gain:null,on:false,want:(()=>{try{return localStorage.getItem('bullets_music')!=='off'}catch(e){return true}})()};
+function musLoad(){if(MUS.loading)return;MUS.loading=1;fetch('music.mp3').then(r=>r.ok?r.arrayBuffer():null).then(a=>{if(!a||!MUS.ctx)return;MUS.ctx.decodeAudioData(a,b=>{MUS.buf=b;if(MUS.want&&MUS.on)musPlay(true);});}).catch(()=>{});}
+function musEdges(b){const d=b.getChannelData(0),th=0.0008;let s=0,e=d.length-1;while(s<d.length&&Math.abs(d[s])<th)s++;while(e>s&&Math.abs(d[e])<th)e--;return [s/b.sampleRate,(e+1)/b.sampleRate];}
+function musPlay(force){if(!MUS.ctx){const C=window.AudioContext||window.webkitAudioContext;if(!C)return;MUS.ctx=new C();MUS.gain=MUS.ctx.createGain();MUS.gain.gain.value=0.35;MUS.gain.connect(MUS.ctx.destination);musLoad();}
+ if(MUS.ctx.state==='suspended')MUS.ctx.resume();MUS.on=true;drawMus();if(!MUS.buf||(MUS.src&&!force))return;
+ if(MUS.src){try{MUS.src.stop()}catch(e){}}const s=MUS.ctx.createBufferSource();s.buffer=MUS.buf;s.loop=true;const [a,b]=musEdges(MUS.buf);s.loopStart=a;s.loopEnd=b;s.connect(MUS.gain);s.start(0,a);MUS.src=s;}
+function musStop(){MUS.on=false;if(MUS.src){try{MUS.src.stop()}catch(e){}MUS.src=null;}drawMus();}
+function drawMus(){const b=document.querySelector('.tab[data-m]');if(b){b.textContent=MUS.on?'🎵':'🔇';b.title=MUS.on?'音乐：开 Music on':'音乐：关 Music off';}}
+document.addEventListener('pointerdown',e=>{if(e.target.closest&&e.target.closest('.tab[data-m]'))return;if(MUS.want&&!MUS.on)musPlay();},{capture:true});
+document.addEventListener('visibilitychange',()=>{if(!MUS.ctx)return;if(document.hidden)MUS.ctx.suspend();else if(MUS.on)MUS.ctx.resume();});
+function drawTabs(){const other=SEA===1?2:1;$('#tabs').innerHTML=`<button class="tab ${V.tab==='home'?'on':''}" data-t="home" style="--tc:#eef1ff" title="开始 Start">🏠</button><button class="tab" data-m="1" style="--tc:#fbbf24" title="音乐 Music">${MUS.on?'🎵':'🔇'}</button><button class="tab sea" data-s="${other}" style="--tc:#fbbf24" title="${SEAS[other].zh}">${other===2?'第二季 ▶':'◀ 第一季'}</button>`+
  CH.filter(c=>seaOf(c)===SEA).map(ch=>`<button class="tab ${V.tab===ch.no?'on':''} ${passedF(ch)?'done':''} ${openCh(ch)?'':'soon'}" data-t="${ch.no}" style="--tc:${colOf(ch)}" title="${ch.title.zh}">${cn(ch)}${openCh(ch)?'':'🔒'}</button>`).join('')+
  SOON.filter(s=>seaOf(s)===SEA).map(s=>`<button class="tab soon ${V.tab===s.no?'on':''}" data-t="${s.no}" style="--tc:${colOf(s)}" title="${s.title.zh}">${cn(s)}🔒</button>`).join('');
  const tb=$('#tabs'),on=tb.querySelector('.tab.on');if(on&&tb.clientWidth)tb.scrollLeft=on.offsetLeft-tb.clientWidth/2+on.clientWidth/2;}
-$('#tabs').onclick=e=>{const b=e.target.closest('.tab');if(!b)return;if(b.dataset.s){SEA=+b.dataset.s;const f=CH.find(c=>seaOf(c)===SEA)||SOON.find(s=>seaOf(s)===SEA);return go(f?f.no:'home');}const t=b.dataset.t;go(t==='home'?'home':+t);};
+$('#tabs').onclick=e=>{const b=e.target.closest('.tab');if(!b)return;if(b.dataset.m){if(MUS.on){musStop();MUS.want=false;try{localStorage.setItem('bullets_music','off')}catch(x){}}else{MUS.want=true;try{localStorage.setItem('bullets_music','on')}catch(x){}musPlay();}return;}if(b.dataset.s){SEA=+b.dataset.s;const f=CH.find(c=>seaOf(c)===SEA)||SOON.find(s=>seaOf(s)===SEA);return go(f?f.no:'home');}const t=b.dataset.t;go(t==='home'?'home':+t);};
 function go(tab,screen,lesson){clearInterval(tick);run=null;V={tab,screen:screen||'map',lesson:lesson||null};render();toTop();}
 const COMPS=()=>COMP?COMP.groups.flatMap((g,gi)=>g.cos.map(c=>Object.assign({gi},c))):[];
 // Six small buttons, one per company: name + share price. Tap one to open only that company's file.
