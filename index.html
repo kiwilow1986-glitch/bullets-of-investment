@@ -79,6 +79,7 @@ h3{font-size:16px;margin:24px 0 10px;color:var(--cc,var(--c))}
 .story{border-left:4px solid var(--cc);background:linear-gradient(90deg,rgba(255,255,255,.04),transparent)}
 .story p{margin:0 0 12px}.story p:last-child{margin:0}
 .story b{color:var(--gold)}
+.qtb{margin:10px 0 14px;padding:10px 12px;border:1px solid var(--line,#334);border-radius:10px}
 .story .suse{margin:4px 0 14px;padding:10px 12px;border:1px dashed var(--cc);border-radius:10px;line-height:1.6}
 .story .sf{margin:4px 0 14px;padding:10px 12px;border:2px solid var(--gold);border-radius:10px;font-weight:700;line-height:1.6}
 .story .stb{margin:4px 0 14px}.story .stb>b{display:block;margin-bottom:6px}.story .stb td,.story .stb th{padding:7px 5px}
@@ -217,7 +218,7 @@ button,.chcard,summary{touch-action:manipulation;-webkit-tap-highlight-color:tra
 <div class="wrap"><header>
  <div class="brand"><div><h1 id="h1">投资要装的子弹</h1><div class="tag" id="tagl">一关一个词，用故事学会看财报 · Learn to read earnings reports, one word and one story at a time</div></div></div>
  <div class="mag"><div class="lab"><span>已装子弹 <span class="en-i">Bullets loaded</span></span><b id="bc"></b></div><div class="bl" id="bl"></div></div>
- <div class="ver">版本 Version 1.55 · 2026-12-12</div>
+ <div class="ver">版本 Version 1.56 · 2026-12-12</div>
 </header></div>
 <nav><div id="tabs"></div></nav>
 <div class="wrap"><main id="view"></main></div>
@@ -957,8 +958,8 @@ function showQ(){const q=run.src.qs[run.i],n=nq(run.src),ord=run.ord[run.i];
  const below=q.tb&&!run.isFinal;
  view().innerHTML=`${q.tb&&run.isFinal?ctxTable(run.src.ctx,q.cols,q.rows,q):''}<div class="card fade"><div><div class="bar"><span>${run.isFinal?T('通关考试','Final exam'):I(run.src.name)} · ${q.bonus?'🎁 '+T('彩蛋题（不算分）','Bonus question (not scored)'):(run.i+1)+' / '+n}</span><span>${T('本题','This one')} <span class="timer" id="tq">0s</span> &nbsp;${T('累计','Total')} <span class="timer" id="tt">${fmt(total())}</span></span></div>
  <div class="prog"><i style="width:${Math.min(1,run.i/n)*100}%"></i></div></div>
- ${q.neg?`<div class="negtag">⚠ ${T('这题要选「错」的那一个','Pick the WRONG one')}</div>`:''}<p class="q ${q.neg?'negq':''}">${B(q.q)}</p>${below?`<p class="hint">👇 ${T('数字表在选项下面','The numbers table is below the options')}</p>`:''}
- <div id="opts">${ord.map((oi,k)=>`<button class="opt" data-oi="${oi}"><span class="k">${'ABCD'[k]}</span><span>${B(q.o[oi])}</span></button>`).join('')}</div><div id="fb"></div></div>${below?`<div class="card"><b>${B(run.src.table.title)}</b><div style="margin-top:8px">${tblAny(q.rows?Object.assign({},run.src.table,{rows:run.src.table.rows.filter((r,i)=>q.rows.includes(i))}):run.src.table)}</div></div>`:''}`;
+ ${q.neg?`<div class="negtag">⚠ ${T('这题要选「错」的那一个','Pick the WRONG one')}</div>`:''}<p class="q ${q.neg?'negq':''}">${B(q.q)}</p>${below?`<div class="qtb"><b>${B(run.src.table.title)}</b><div style="margin-top:8px">${tblAny(q.rows?Object.assign({},run.src.table,{rows:run.src.table.rows.filter((r,i)=>q.rows.includes(i))}):run.src.table)}</div></div>`:''}
+ <div id="opts">${ord.map((oi,k)=>`<button class="opt" data-oi="${oi}"><span class="k">${'ABCD'[k]}</span><span>${B(q.o[oi])}</span></button>`).join('')}</div><div id="fb"></div></div>`;
  run.t0=performance.now();clearInterval(tick);
  tick=setInterval(()=>{const s=(performance.now()-run.t0)/1000,e=$('#tq');if(e){e.textContent=fmt(s);$('#tt').textContent=fmt(total()+s);}},200);
  $('#opts').onclick=e=>{const b=e.target.closest('.opt');if(b&&!b.disabled)answer(+b.dataset.oi);};}
