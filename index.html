@@ -220,7 +220,7 @@ button,.chcard,summary{touch-action:manipulation;-webkit-tap-highlight-color:tra
 <div class="wrap"><header>
  <div class="brand"><div><h1 id="h1">投资要装的子弹</h1><div class="tag" id="tagl">一关一个词，用故事学会看财报 · Learn to read earnings reports, one word and one story at a time</div></div></div>
  <div class="mag"><div class="lab"><span>已装子弹 <span class="en-i">Bullets loaded</span></span><b id="bc"></b></div><div class="bl" id="bl"></div></div>
- <div class="ver">版本 Version 1.67 · 2026-12-14</div>
+ <div class="ver">版本 Version 1.68 · 2026-12-15</div>
 </header></div>
 <nav><div id="tabs"></div></nav>
 <div class="wrap"><main id="view"></main></div>
@@ -934,7 +934,7 @@ function simRun(ch,l){const S=l.sim,key=ch.no+l.id,st=simLoad();if(!st[key])st[k
 }
 function lesson(ch,l){const i=ch.lessons.indexOf(l),r=rec(ch.no,l.id);
  view().innerHTML=`<div class="fade"><div><div style="color:var(--cc);font-weight:800;font-size:13px;letter-spacing:1px">CHAPTER ${cn(ch)} · ${T('第 '+(i+1)+' 关','Stage '+(i+1))}</div><h2>${B(l.name)}</h2></div>
- ${(()=>{if(!COMP||seaOf(ch)!==2)return '';const t=JSON.stringify(l.qs),u=COMPS().map(c=>c.zh).filter(n=>t.includes(n));return u.length?`<div class="clab2">🏢 ${T('这一关用到的公司档案','Company files used in this stage')}</div>${compBtns(u)}`:'';})()}<h3>${I({zh:'故事',en:'Story'})}</h3><div class="card story">${l.story.map(p=>p.f?`<div class="sf">🧮 ${B(p.f)}</div>`:p.use?`<div class="suse">📱 <b>${T('在市场上什么时候用','When to use it in the market')}</b><br>${B(p.use)}</div>`:p.tb?`<div class="stb">${p.tb.title?`<b>${B(p.tb.title)}</b>`:''}${tblAny(p.tb)}</div>`:`<p>${B(p)}</p>`).join('')}</div>
+ <h3>${I({zh:'故事',en:'Story'})}</h3><div class="card story">${l.story.map(p=>p.f?`<div class="sf">🧮 ${B(p.f)}</div>`:p.use?`<div class="suse">📱 <b>${T('在市场上什么时候用','When to use it in the market')}</b><br>${B(p.use)}</div>`:p.tb?`<div class="stb">${p.tb.title?`<b>${B(p.tb.title)}</b>`:''}${tblAny(p.tb)}</div>`:`<p>${B(p)}</p>`).join('')}</div>
  ${l.words.length?`<h3>${I({zh:'这一关的词',en:'Word of this stage'})}</h3>`:''}${l.words.map(w=>`<div class="card word"><div class="ab">${w.ab}</div><div>${B(w.full)}</div><div class="nm">${I(w.name)}</div><div>${B(w.d)}</div>${w.app?`<div class="appw">📱 ${T('券商 App 常见写法','How broker apps write it')}：<b>${w.app}</b></div>`:''}${w.pro?`<div class="pro"><div class="prol">📘 ${T('专业说法','Professional wording')}</div><div class="proen">${BR(NB(w.pro.zh))}</div><div class="prozh">${BR(EN(w.pro.en))}</div>${w.pro.gl?`<div class="progl">${w.pro.gl.map(g=>`<span><b>${g[1]}</b> ${g[0]}</span>`).join('')}</div>`:''}</div>`:''}<div class="ex">${B(w.ex)}</div></div>`).join('')}
  ${l.table.rows.length?`<h3>${I(l.table.title)}</h3><div class="card">${tblAny(l.table)}</div>`:''}
  ${l.tip?`<div class="tip">💡 ${B(l.tip)}</div>`:''}
