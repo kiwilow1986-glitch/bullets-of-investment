@@ -244,7 +244,7 @@ button,.chcard,summary{touch-action:manipulation;-webkit-tap-highlight-color:tra
 <div class="wrap"><header>
  <div class="brand"><div><h1 id="h1">投资要装的子弹</h1><div class="tag" id="tagl">一关一个词，用故事学会看财报 · Learn to read earnings reports, one word and one story at a time</div></div></div>
  <div class="mag"><div class="lab"><span id="magl">已装子弹 <span class="en-i">Bullets loaded</span></span><b id="bc"></b></div><div class="bl" id="bl"></div></div>
- <div class="ver">版本 Version 1.2.43 · 2026-12-21</div>
+ <div class="ver">版本 Version 1.2.44 · 2026-12-21</div>
 </header></div>
 <nav><div id="tabs"></div></nav>
 <div class="wrap"><main id="view"></main></div>
@@ -1409,7 +1409,7 @@ function s3Month(ch){const m=s3St(ch)||{},cur=m.cur,pl=s3Played(ch),N=ch.final.s
  <div><button class="btn" id="st2">${cur||!pl?lab:T('看月结','See the month-end')}</button>${cur?`<button class="btn ghost" id="rl">${T('回到月初的 save point 重来','Start again from the save point')}</button>`:''}<button class="btn ghost" id="lg">${T('看交易记录','See the trades')}</button></div></div>
  <h3>${I({zh:'这个月的故事',en:"This month's story"})}</h3><div class="card story">${storyHTML(ch.story||[])}</div>${where3()}
  ${tbs.map(c=>ctxTable(c)).join('')}
- ${s3Free(ch)?`<div class="card" style="border:1px solid var(--gold)"><b>${B({zh:`这一季没有四个选项：每个决定的题目只给你参考，买什么、卖什么、多少，由你自己决定。也可以按「不买不卖」。${S3C.some(c=>c.n===ch.n&&s3Mo(c).cap&&s3Mo(c).cap.w>0)?'这个月一间公司最多买到户口的 40%。':''}${s3OCap(ch.n)?'期权（手上的加上要买的）最多是户口的 5%。':''}`,en:`This season has no four options: each question is for reference only, and what to buy or sell, and how much, is your call. You may also press "No trade".${S3C.some(c=>c.n===ch.n&&s3Mo(c).cap&&s3Mo(c).cap.w>0)?' This month one company may be at most 40% of the account.':''}${s3OCap(ch.n)?' Options (held plus being bought) may be at most 5% of the account.':''}`})}</b></div>`:''}<div class="card hero"><b>${B(pl?{zh:'重来的时候，故事和表不变；题目会照你当时的持股重新抽。',en:'When you start again the story and tables stay the same; the questions are drawn again to match what you hold at the time.'}:cur?{zh:'回来了就接着做：户口和持股都停在你离开的地方。',en:'Welcome back: the account and the holdings are exactly where you left them.'}:{zh:`准备好了吗？${N} 个决定，没有标准答案；每一个决定都是一笔买卖，直接记进你的户口。`,en:`Ready? ${N} decisions with no model answer; every decision is a trade that goes straight into your account.`})}</b>
+ ${s3Free(ch)?`<div class="card" style="border:1px solid var(--gold)"><b>${B({zh:`这一季没有四个选项：每个决定的题目只给你参考，买什么、卖什么、多少，由你自己决定。也可以按「不买不卖」。${S3C.some(c=>c.n===ch.n&&s3Mo(c).cap&&s3Mo(c).cap.w>0)?'这个月一间公司最多买到户口的 40%。':''}${s3OCap(ch.n)?'期权（手上的加上要买的）最多是户口的 20%。':''}`,en:`This season has no four options: each question is for reference only, and what to buy or sell, and how much, is your call. You may also press "No trade".${S3C.some(c=>c.n===ch.n&&s3Mo(c).cap&&s3Mo(c).cap.w>0)?' This month one company may be at most 40% of the account.':''}${s3OCap(ch.n)?' Options (held plus being bought) may be at most 20% of the account.':''}`})}</b></div>`:''}<div class="card hero"><b>${B(pl?{zh:'重来的时候，故事和表不变；题目会照你当时的持股重新抽。',en:'When you start again the story and tables stay the same; the questions are drawn again to match what you hold at the time.'}:cur?{zh:'回来了就接着做：户口和持股都停在你离开的地方。',en:'Welcome back: the account and the holdings are exactly where you left them.'}:{zh:`准备好了吗？${N} 个决定，没有标准答案；每一个决定都是一笔买卖，直接记进你的户口。`,en:`Ready? ${N} decisions with no model answer; every decision is a trade that goes straight into your account.`})}</b>
  <div><button class="btn" id="st">${lab}</button><button class="btn ghost" id="bk">${T('回到首页','Back to home')}</button></div></div></div>`;
  $('#st').onclick=()=>s3Go(ch);$('#st2').onclick=()=>pl?go(ch.no,'end'):s3Go(ch);const rl=$('#rl');if(rl)rl.onclick=()=>s3AskReload(ch);$('#lg').onclick=()=>s3Panel('log');$('#bk').onclick=()=>go('home');}
 // One decision. Leaving and coming back resumes at the first slot without a pick, with the same variant and option order.
@@ -1420,44 +1420,44 @@ function s3Month(ch){const m=s3St(ch)||{},cur=m.cur,pl=s3Played(ch),N=ch.final.s
 // {w} = when (刚刚 / 这几天 / 这个月 / 上个月), {a} = from, {b} = to, {p} = change.
 const S3RX={
  小丽:{en:'Xiaoli',
-  u1:[['{w}你的户口从 {a} 涨到 {b}，多了 {p}。替你高兴！记得把理由写下来。','Your account went from {a} to {b} {w}, up {p}. Happy for you! Write down why.'],['多了 {p}，不错！赚钱的时候，最容易忘了守则。','Up {p}, nice! It is when you are winning that the rules are easiest to forget.']],
-  u2:[['{w}多了 {p}？从 {a} 到 {b}，我得坐下来看清楚。','Up {p} {w}? From {a} to {b}: I need to sit down and look at that.'],['{p}！这么快的钱，先检查：有没有一间公司押太多？','{p}! Money this fast: first check whether one company has too much.']],
-  u3:[['{w}多了 {p}……从 {a} 变成 {b}。我投资这么多年，很少见过。','Up {p} {w}... from {a} to {b}. In all my years of investing I have rarely seen that.'],['{p}！恭喜你。现在最重要的，是别把它一次输回去。','{p}! Congratulations. The most important thing now is not to lose it all back at once.']],
-  u4:[['{b}？！一下子多了 {p}。我说不出话了。先留一点现金吧。','{b}?! Up {p} in one go. I am speechless. Keep some cash aside first.'],['多了 {p}……我翻遍笔记本，也找不到这样的纪录。','Up {p}... I went through my whole notebook and found no record like it.']],
-  d1:[['{w}少了 {p}，从 {a} 到 {b}。理由还在吗？还在，就不用慌。','Down {p} {w}, from {a} to {b}. Is your reason still there? If so, no need to panic.'],['跌 {p} 很正常。先看公司，不看价钱。','A {p} fall is normal. Look at the company, not the price.']],
-  d2:[['{w}少了 {p}。我陪你把每一笔再看一次。','Down {p} {w}. Let me go over each trade with you again.'],['从 {a} 到 {b}，少了 {p}。是比重太大，还是理由变了？','From {a} to {b}, down {p}. Was a weight too big, or did a reason change?']],
+  u1:[['你的户口{w}从 {a} 涨到 {b}，多了 {p}。替你高兴！记得把理由写下来。','Your account went from {a} to {b} {w}, up {p}. Happy for you! Write down why.'],['多了 {p}，不错！赚钱的时候，最容易忘了守则。','Up {p}, nice! It is when you are winning that the rules are easiest to forget.']],
+  u2:[['你的户口{w}多了 {p}？从 {a} 到 {b}，我得坐下来看清楚。','Up {p} {w}? From {a} to {b}: I need to sit down and look at that.'],['{p}！赚得这么快，先检查：有没有一间公司押太多？','{p}! Money this fast: first check whether one company has too much.']],
+  u3:[['你的户口{w}多了 {p}……从 {a} 变成 {b}。我投资这么多年，很少见。','Up {p} {w}... from {a} to {b}. In all my years of investing I have rarely seen that.'],['{p}！恭喜你。现在最重要的，是别把它一次输回去。','{p}! Congratulations. The most important thing now is not to lose it all back at once.']],
+  u4:[['{b}？！一下子多了 {p}。我说不出话了。先留一点现金吧。','{b}?! Up {p} in one go. I am speechless. Keep some cash aside first.'],['多了 {p}……我翻遍笔记本，也找不到这样的记录。','Up {p}... I went through my whole notebook and found no record like it.']],
+  d1:[['你的户口{w}少了 {p}，从 {a} 到 {b}。理由还在吗？还在，就不用慌。','Down {p} {w}, from {a} to {b}. Is your reason still there? If so, no need to panic.'],['跌 {p} 很正常。先看公司，不看价钱。','A {p} fall is normal. Look at the company, not the price.']],
+  d2:[['你的户口{w}少了 {p}。我陪你把每一笔再看一次。','Down {p} {w}. Let me go over each trade with you again.'],['从 {a} 到 {b}，少了 {p}。是比重太大，还是理由变了？','From {a} to {b}, down {p}. Was a weight too big, or did a reason change?']],
   d3:[['少了 {p}……先停一停，今天什么都别急着做。','Down {p}... stop for a moment; do nothing in a hurry today.'],['从 {a} 掉到 {b}。我也有过这样的一年。先保住剩下的。','From {a} down to {b}. I have had a year like that too. Protect what is left first.']]},
  阿峰:{en:'Afeng',
-  u1:[['{w}才多 {p}？借一点钱，可以多赚一倍！','Only {p} {w}? Borrow a little and you could make twice as much!'],['从 {a} 到 {b}，不错。可是用借的钱，会更快。','From {a} to {b}, not bad. With borrowed money it would be faster.']],
-  u2:[['{w}多了 {p}！你手气正好，趁现在借钱加码！','Up {p} {w}! You are on a roll: borrow and add now!'],['{b}！你跟我一样有眼光。下一笔，押大一点。','{b}! You have an eye like mine. Next time, bet bigger.']],
+  u1:[['你的户口{w}才多了 {p}？借一点钱，可以多赚一倍！','Only {p} {w}? Borrow a little and you could make twice as much!'],['从 {a} 到 {b}，不错。要是借钱来买，会赚得更快。','From {a} to {b}, not bad. With borrowed money it would be faster.']],
+  u2:[['你的户口{w}多了 {p}！你手气正好，趁现在借钱加码！','Up {p} {w}! You are on a roll: borrow and add now!'],['{b}！你跟我一样有眼光。下一笔，押大一点。','{b}! You have an eye like mine. Next time, bet bigger.']],
   u3:[['{p}！从 {a} 到 {b}！教我，你是怎么做到的？','{p}! From {a} to {b}! Teach me how you did it!'],['多了 {p}……我借满了也没有你赚得多。','Up {p}... even borrowing to the limit I did not make as much as you.']],
-  u4:[['{b}？！多了 {p}？我不信，给我看你的户口！','{b}?! Up {p}? I do not believe it: show me your account!'],['你多了 {p}……我借了一整年的钱，都比不上你。','Up {p}... a whole year of borrowing and I cannot match you.']],
-  d1:[['{w}少了 {p} 而已。借钱加码，很快就回来了。','Only down {p} {w}. Borrow and add, and it will be back soon.'],['跌了 {p}，正是便宜的时候，借钱买！','Down {p}: that makes it cheap. Borrow and buy!']],
-  d2:[['{w}少了 {p}……我三月也是这样，后来被强制卖出。','Down {p} {w}... I was like that in March, and then I was sold out by force.'],['从 {a} 到 {b}。要不要借一点，一次翻本？','From {a} to {b}. Borrow a little and win it all back in one go?']],
-  d3:[['少了 {p}……兄弟，我懂这种感觉。','Down {p}... brother, I know that feeling.'],['从 {a} 掉到 {b}。千万别像我一样，借钱去翻本。','From {a} down to {b}. Whatever you do, do not borrow to win it back like I did.']]},
+  u4:[['{b}？！多了 {p}？我不信，给我看你的户口！','{b}?! Up {p}? I do not believe it: show me your account!'],['你多了 {p}……我借钱买，都比不上你。','Up {p}... even with borrowed money I cannot match you.']],
+  d1:[['你的户口{w}少了 {p} 而已。借钱加码，很快就赚回来了。','Only down {p} {w}. Borrow and add, and it will be back soon.'],['跌了 {p}，正是便宜的时候，借钱买！','Down {p}: that makes it cheap. Borrow and buy!']],
+  d2:[['你的户口{w}少了 {p}……借钱的人跌成这样，就会被强制卖出。','Down {p} {w}... with borrowed money, a fall like this gets you sold out by force.'],['从 {a} 到 {b}。要不要借一点，一次翻本？','From {a} to {b}. Borrow a little and win it all back in one go?']],
+  d3:[['少了 {p}……兄弟，我懂这种感觉。','Down {p}... brother, I know that feeling.'],['从 {a} 掉到 {b}。千万别学我，借钱去翻本。','From {a} down to {b}. Whatever you do, do not borrow to win it back like I did.']]},
  阿杰:{en:'Ajie',
-  u1:[['{w}多了 {p}！截图发群组，大家都在问你买什么！','Up {p} {w}! Post a screenshot: the group wants to know what you bought!'],['从 {a} 到 {b}！你买什么，我跟！','From {a} to {b}! Whatever you buy, I am in!']],
-  u2:[['{p}！你是群组新的股神！','{p}! You are the group\'s new stock god!'],['{w}多了 {p}？下一支是哪一支？快告诉我！','Up {p} {w}? Which one is next? Tell me, quick!']],
-  u3:[['{p}！！我要把你的截图钉在群组最上面！','{p}!! I am pinning your screenshot to the top of the group!'],['从 {a} 到 {b}……我跟群组买了一年，都没有你一个月多。','From {a} to {b}... a year of following the group and I made less than your month.']],
+  u1:[['你的户口{w}多了 {p}！截图发群组，大家都在问你买什么！','Up {p} {w}! Post a screenshot: the group wants to know what you bought!'],['从 {a} 到 {b}！你买什么，我跟！','From {a} to {b}! Whatever you buy, I am in!']],
+  u2:[['{p}！你是群组新的股神！','{p}! You are the group\'s new stock god!'],['你的户口{w}多了 {p}？下一间买哪一间？快告诉我！','Up {p} {w}? Which one is next? Tell me, quick!']],
+  u3:[['{p}！！我要把你的截图钉在群组最上面！','{p}!! I am pinning your screenshot to the top of the group!'],['从 {a} 到 {b}……我跟着群组买，从来没有赚过这么多。','From {a} to {b}... following the group, I have never made this much.']],
   u4:[['{b}？！多了 {p}？群组炸了！','{b}?! Up {p}? The group has exploded!'],['你多了 {p}……下次带我，求你了。','Up {p}... take me with you next time, please.']],
-  d1:[['{w}少了 {p}？群组说，下星期一定涨回来！','Down {p} {w}? The group says it will surely bounce next week!'],['跌 {p} 而已，大家都在跌。拿着！','Only down {p}; everyone is down. Hold on!']],
-  d2:[['{w}少了 {p}……群组里也有人在骂了。','Down {p} {w}... people in the group are swearing too.'],['从 {a} 到 {b}？换一支热门的，赚回来！','From {a} to {b}? Switch to a hot one and win it back!']],
+  d1:[['你的户口{w}少了 {p}？群组说，下星期一定涨回来！','Down {p} {w}? The group says it will surely bounce next week!'],['跌 {p} 而已，大家都在跌。拿着！','Only down {p}; everyone is down. Hold on!']],
+  d2:[['你的户口{w}少了 {p}……群组里也有人在骂了。','Down {p} {w}... people in the group are swearing too.'],['从 {a} 到 {b}？换一间热门的公司，赚回来！','From {a} to {b}? Switch to a hot one and win it back!']],
   d3:[['少了 {p}……我把群组的通知关掉了。你也关吧。','Down {p}... I muted the group. You should too.'],['从 {a} 掉到 {b}……我陪你等回本。','From {a} down to {b}... I will wait with you until it is back.']]},
  老王:{en:'Lao Wang',
-  u1:[['{w}多了 {p}。见好就收，换一点收息股吧。','Up {p} {w}. Quit while you are ahead: swap some into income stocks.'],['从 {a} 到 {b}。稳稳的，比什么都好。','From {a} to {b}. Steady is better than anything.']],
-  u2:[['{p}？太快了。快来的钱，也会快走。','{p}? Too fast. Money that comes fast leaves fast.'],['{w}多了 {p}。卖一点，锁住利润吧。','Up {p} {w}. Sell a little and lock in the profit.']],
+  u1:[['你的户口{w}多了 {p}。见好就收，换一点收息股吧。','Up {p} {w}. Quit while you are ahead: swap some into income stocks.'],['从 {a} 到 {b}。稳稳的，比什么都好。','From {a} to {b}. Steady is better than anything.']],
+  u2:[['{p}？太快了。来得快的钱，去得也快。','{p}? Too fast. Money that comes fast leaves fast.'],['你的户口{w}多了 {p}。卖一点，锁住利润吧。','Up {p} {w}. Sell a little and lock in the profit.']],
   u3:[['多了 {p}……我收十年股息，也收不到这么多。','Up {p}... ten years of dividends would not bring me that much.'],['从 {a} 到 {b}！年轻人，留一半当现金。','From {a} to {b}! Young man, keep half of it in cash.']],
-  u4:[['{b}……多了 {p}。我活了这么久，第一次见。','{b}... up {p}. At my age, this is a first.'],['多了 {p}！现在退休都够了，别再冒险。','Up {p}! That is enough to retire on: take no more risks.']],
-  d1:[['{w}少了 {p}。股息照收，不要紧。','Down {p} {w}. The dividends still come; it does not matter.'],['跌 {p} 是常事。我十月也被减过股息。','A {p} fall happens. My dividend was cut in October too.']],
-  d2:[['{w}少了 {p}。我早说过，稳一点。','Down {p} {w}. I told you: go steadier.'],['从 {a} 到 {b}。慢慢来，别急着补回来。','From {a} to {b}. Take it slowly; do not rush to win it back.']],
+  u4:[['{b}……多了 {p}。我活了这么久，第一次见。','{b}... up {p}. At my age, this is a first.'],['多了 {p}！这种运气不会天天有，别再冒险。','Up {p}! Luck like this does not come every day: take no more risks.']],
+  d1:[['你的户口{w}少了 {p}。股息照收，不要紧。','Down {p} {w}. The dividends still come; it does not matter.'],['跌 {p} 是常事。股票本来就有涨有跌。','A {p} fall happens. Stocks go up and they go down.']],
+  d2:[['你的户口{w}少了 {p}。我早说过，稳一点。','Down {p} {w}. I told you: go steadier.'],['从 {a} 到 {b}。慢慢来，别急着补回来。','From {a} to {b}. Take it slowly; do not rush to win it back.']],
   d3:[['少了 {p}……先别看户口了，去喝杯茶。','Down {p}... stop looking at the account and go have some tea.'],['从 {a} 掉到 {b}。留得青山在，不怕没柴烧。','From {a} down to {b}. As long as the hills stay green, there will be firewood.']]},
  阿明:{en:'Aming',
-  u1:[['{w}多了 {p}？比我的定存一年还多！','Up {p} {w}? That is more than my deposit pays in a year!'],['从 {a} 到 {b}。我是不是也该开始买股票？','From {a} to {b}. Should I start buying stocks too?']],
-  u2:[['{p}！我的定存要放三年，才有这么多。','{p}! My deposit would need three years for that.'],['{w}多了 {p}……我开始后悔放定存了。','Up {p} {w}... I am starting to regret the deposit.']],
+  u1:[['你的户口{w}多了 {p}？比我的定存一年的利息还多！','Up {p} {w}? That is more than my deposit pays in a year!'],['从 {a} 到 {b}。我是不是也该开始买股票？','From {a} to {b}. Should I start buying stocks too?']],
+  u2:[['{p}！我的定存要放三年，才有这么多利息。','{p}! My deposit would need three years for that.'],['你的户口{w}多了 {p}……我开始后悔放定存了。','Up {p} {w}... I am starting to regret the deposit.']],
   u3:[['{p}！我放定存要五年以上，才赚得到这么多。','{p}! In a deposit I would need over five years to make that.'],['从 {a} 到 {b}……今晚咖啡我请。','From {a} to {b}... coffee is on me tonight.']],
   u4:[['{b}？！多了 {p}？我的定存要放十年。','{b}?! Up {p}? My deposit would need ten years.'],['多了 {p}……我要把这个数字贴在咖啡店墙上。','Up {p}... I am putting that number on the café wall.']],
-  d1:[['{w}少了 {p}。所以我才放定存。','Down {p} {w}. That is why I keep a deposit.'],['跌了 {p}。要不要把一点钱放定存，安心一点？','Down {p}. Put a little in a deposit, for peace of mind?']],
-  d2:[['{w}少了 {p}……我定存要两年才赚得回来。','Down {p} {w}... it would take my deposit two years to earn that back.'],['从 {a} 到 {b}。今晚咖啡我请，别想太多。','From {a} to {b}. Coffee is on me tonight; do not think too much.']],
+  d1:[['你的户口{w}少了 {p}。所以我才放定存。','Down {p} {w}. That is why I keep a deposit.'],['跌了 {p}。要不要把一点钱放定存，安心一点？','Down {p}. Put a little in a deposit, for peace of mind?']],
+  d2:[['你的户口{w}少了 {p}……我的定存要放好几年，才赚得回这么多。','Down {p} {w}... my deposit would need years to earn that back.'],['从 {a} 到 {b}。今晚咖啡我请，别想太多。','From {a} to {b}. Coffee is on me tonight; do not think too much.']],
   d3:[['少了 {p}……来咖啡店坐坐吧。','Down {p}... come and sit in the café for a while.'],['从 {a} 掉到 {b}。剩下的钱，先放定存，好吗？','From {a} down to {b}. Put what is left in a deposit for now, all right?']]}};
 const S3RXW={'1':['刚刚','just now'],'3':['这几天','these past days'],'m':['这个月','this month'],'p':['上个月','last month']};
 function s3RxLv(g){return g>=0.5?'u4':g>=0.2?'u3':g>=0.1?'u2':g>=0.05?'u1':g<=-0.2?'d3':g<=-0.1?'d2':g<=-0.05?'d1':null;}
@@ -1506,7 +1506,7 @@ function s3Q(ch){const st=S3();if(!st.mo[ch.n]||!st.mo[ch.n].cur)s3Begin(ch);con
 const S3FREE=1;
 // v3.6 (Kiwi 21 Dec): free trading the whole season. Limits in months 1–5: one company at most 40% of the account (the engine's month cap, months 1–6),
 // and options: the options held plus those being bought at most 5% of the account (rule 2). Borrowing and the fixed deposit are open from January.
-const S3OLIM=5,s3OCap=n=>n<=S3OLIM?0.05:0;
+const S3OLIM=5,s3OCap=n=>n<=S3OLIM?0.20:0;   // Kiwi 21 Dec 14:59: 5% → 20%
 function s3FOptOk(M,L,i,fd){const w=s3OCap(M.n);if(!w)return true;const p=M.px[i],a=s3Val(L,p),now=s3Ov(L,p),buy=fd.op.reduce((x,o)=>x+Math.max(0.01,s3Ov1({sym:o.sym,kind:o.kind,k:o.k,exp:o.x},p))*100*o.n,0);return now+buy<=w*a+0.5;}
 const s3Free=ch=>s3Mo(ch).n>=S3FREE;
 const s3FExps=n=>{const r=['d','w'];for(let m=n;m<=Math.min(12,n+3);m++)r.push(m);return r;};
@@ -1575,7 +1575,7 @@ function s3FWire(ch,M,L,i){const fd=S3FD,n=M.n,box=$('#free');
   if(ds.os){fd.os.sym=ds.os;fd.os.k=null;upd();return;}if(ds.ok){fd.os.kind=ds.ok;upd();return;}if(ds.kk){fd.os.k=+ds.kk;upd();return;}if(ds.fe){fd.os.e=ds.fe==='w'||ds.fe==='d'?ds.fe:+ds.fe;upd();return;}
 
   if(b.id==='fadd'){const o={sym:fd.os.sym,kind:fd.os.kind,k:fd.os.k,e:fd.os.e,x:s3FEx(fd.os.e,n,i,M.slots.length),n:fd.os.n},t=JSON.parse(JSON.stringify(fd)),same=t.op.find(x=>x.sym===o.sym&&x.kind===o.kind&&x.k===o.k&&String(x.e)===String(o.e));if(same)same.n+=o.n;else t.op.push(o);
-   if(!s3FOptOk(M,L,i,t)){s3Confirm({zh:'超过这个月的期权限额',en:'Above this month\'s option limit'},{zh:`这个月，手上的期权加上要买的，最多是户口的 ${Math.round(s3OCap(n)*100)}%（守则 ②）。少买几张，或者换一个 Strike。`,en:`This month, options held plus those being bought may be at most ${Math.round(s3OCap(n)*100)}% of the account (rule 2). Buy fewer contracts, or choose another Strike.`},T('知道了','OK'),()=>{});return;}
+   if(!s3FOptOk(M,L,i,t)){s3Confirm({zh:'超过这个月的期权限额',en:'Above this month\'s option limit'},{zh:`这个月，手上的期权加上要买的，最多是户口的 ${Math.round(s3OCap(n)*100)}%。少买几张，或者换一个 Strike。`,en:`This month, options held plus those being bought may be at most ${Math.round(s3OCap(n)*100)}% of the account. Buy fewer contracts, or choose another Strike.`},T('知道了','OK'),()=>{});return;}
    if(!can(t)){s3Confirm({zh:'买不了这一笔',en:'This trade cannot be made'},{zh:'钱不够（借款最多到户口的 45%），或者期权已经有 4 笔。',en:'Not enough money (borrowing goes up to 45% of the account), or 4 option positions are already held.'},T('知道了','OK'),()=>{});return;}fd.op=t.op;upd();return;}
   if(b.classList.contains('fdel')){fd.op.splice(+ds.x,1);upd();return;}
   if(b.id==='fdall'){fd.dep=1e12;upd();return;}if(b.id==='fdout'){fd.dep=-(L.dep||0);upd();return;}
@@ -1592,7 +1592,7 @@ function s3Coach(M,i,L,acts,ents){const p=M.px[i+1],v=s3Val(L,p),out=[],nm=s=>S3
   out.push({c:'loan',zh:`这一题借了钱：借款 ${usd(loan)}，是户口的 ${pc(loan/v)}${d>0&&d<1?`；持股再跌大约 ${pc(d)}，就会被强制卖出`:''}。守则 ⑥：不借钱买股票。`,en:`You borrowed this time: the loan is ${usd(loan)}, ${pc(loan/v)} of the account${d>0&&d<1?`; if the shares fall about ${pc(d)} more, they will be sold by force`:''}. Rule 6: never borrow to buy stocks.`});}
  const big=[...new Set(bought)].map(s=>({s,w:(L.sh[s]||0)*p[S3SYM.indexOf(s)]/v})).filter(x=>x.w>0.25).sort((a,b)=>b.w-a.w)[0];
  if(big)out.push({c:'w',zh:`${nm(big.s).zh}现在占户口的 ${pc(big.w)}。守则 ①：不把钱押在一间公司。`,en:`${nm(big.s).en} is now ${pc(big.w)} of the account. Rule 1: never put your money in one company.`});
- const ov=s3Ov(L,p);if(obuy.length&&ov/v>0.05)out.push({c:'opt',zh:`期权现在是户口的 ${pc(ov/v)}。守则 ②：期权最多用户口的一小部分，例如 5%。`,en:`Options are now ${pc(ov/v)} of the account. Rule 2: use only a small part of the account for options, such as 5%.`});
+ const ov=s3Ov(L,p);if(obuy.length&&ov/v>0.05)out.push({c:'opt',zh:`期权现在占户口的 ${pc(ov/v)}。守则 ②：期权最多用户口的一小部分，例如 5%。`,en:`Options are now ${pc(ov/v)} of the account. Rule 2: use only a small part of the account for options, such as 5%.`});
  const ex=s3Opt(L).map(o=>({o,left:s3Left(o,p)})).find(x=>(x.left===3||x.left===1)&&s3Ov1(x.o,p)>0);
  if(ex){const t=s3On(ex.o,ex.o.n);out.push({c:'exp',zh:`${t.zh}只剩 ${ex.left} 个决定就到期：越接近到期，Time Value 掉得越快。`,en:`${t.en} has ${ex.left} decision${ex.left>1?'s':''} left before expiry: the closer to expiry, the faster Time Value falls.`});}
  const otm=obuy.find(c=>{const S=p[S3SYM.indexOf(c.sym)];return c.kind==='C'?c.k>S:c.k<S;});
@@ -1771,11 +1771,11 @@ const S3CH=[
   up:{zh:'十月磐石电网减股息，他亏了一笔；还好星运火箭的股息一直照派，年底算下来还有赚。',en:'When RockGrid cut its dividend in October he lost on it; StarHaul kept paying, so at the year-end he is still ahead.'},
   dn:{zh:'他以为收股息最稳。十月，磐石电网减股息，他才明白：「稳」不等于安全。',en:'He thought collecting dividends was the steadiest way. When RockGrid cut its dividend in October, he learned that steady is not the same as safe.'}},
  {name:{zh:'阿杰',en:'Ajie'},draw:(r,G)=>{const l=r()<0.35;return {l,g:G>0.3?(l?G*(0.6+0.6*r()):G*(0.10+0.30*r())):(l?0.15+r()*0.55:-(0.10+r()*0.35))};},
-  up:{zh:'他跟着群组买了一年，群组今年刚好喊中了泰格电网。可是哪一笔为什么买，他说不出来。',en:'He bought whatever the group bought for a year, and this year the group happened to be right about TerraGrid. But he cannot say why he made any of his trades.'},
+  up:{zh:'他跟着群组买了一年，群组今年刚好喊中了泰格电网。可是每一笔为什么买，他说不出来。',en:'He bought whatever the group bought for a year, and this year the group happened to be right about TerraGrid. But he cannot say why he made any of his trades.'},
   dn:{zh:'他跟着群组买了一年。十月，他第一次自己读完一份 Guidance。',en:'He bought whatever the group bought for a year. In October he read a Guidance through on his own for the first time.'}},
  {name:{zh:'阿明',en:'Aming'},draw:(r,G)=>({g:G>0.3?0.024+G*(0.05+0.20*r()):-0.03+r()*0.15}),
   up:{zh:'上半年他把钱放在定存；十月起，他拿一部分钱出来试着买股票。年底算下来，比只放定存多赚了。',en:'In the first half he kept his money in a fixed deposit; from October he took some out to try buying stocks. At the year-end he is ahead of the deposit alone.'},
-  dn:{zh:'上半年他把钱放在定存；十月起，他试着买了一点股票，年底反而比只放定存少。他说：「原来股票不只会涨。」',en:'In the first half he kept his money in a fixed deposit; from October he tried a few stocks, and at the year-end he is behind the deposit alone. He says: "So stocks do not only go up."'}}];
+  dn:{zh:'上半年他把钱放在定存；十月起，他试着买了一点股票，年底的钱反而比只放定存少。他说：「原来股票不只会涨。」',en:'In the first half he kept his money in a fixed deposit; from October he tried a few stocks, and at the year-end he is behind the deposit alone. He says: "So stocks do not only go up."'}}];
 // v3.5 (Kiwi 21 Dec): the results follow the player's own year (G = the player's December end ÷ principal − 1): above +30%, each character is a share of G
 // (Xiaoli 50–90%; Afeng lucky 80–140% else 15–45%; Ajie lucky 60–120% else 10–40%; Lao Wang 15–45%; Aming, deposit then stocks from October: +2.4% + 5–25% of G; at or below +30%: −3% to +12%). Lines: Afeng and Ajie by luck,
 // the others by sign (Xiaoli's 'low' line under +10%). Stored with the round (yc.t), drawn again after a replay of December or when the player's result changes.
