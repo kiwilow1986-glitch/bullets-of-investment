@@ -244,7 +244,7 @@ button,.chcard,summary{touch-action:manipulation;-webkit-tap-highlight-color:tra
 <div class="wrap"><header>
  <div class="brand"><div><h1 id="h1">投资要装的子弹</h1><div class="tag" id="tagl">一关一个词，用故事学会看财报 · Learn to read earnings reports, one word and one story at a time</div></div></div>
  <div class="mag"><div class="lab"><span id="magl">已装子弹 <span class="en-i">Bullets loaded</span></span><b id="bc"></b></div><div class="bl" id="bl"></div></div>
- <div class="ver">版本 Version 1.2.44 · 2026-12-21</div>
+ <div class="ver">版本 Version 1.2.45 · 2026-12-21</div>
 </header></div>
 <nav><div id="tabs"></div></nav>
 <div class="wrap"><main id="view"></main></div>
@@ -1586,10 +1586,16 @@ function s3FWire(ch,M,L,i){const fd=S3FD,n=M.n,box=$('#free');
 // ⑥ borrowed this decision (loan share; how far the shares may fall before a forced sale) · ① a company bought this decision is above 25% of the account ·
 // ② options bought this decision make options above 5% of the account · an option held has 3 decisions left, or 1 · an option bought is out of the money ·
 // ③ after buying, cash + deposit below 10% of the account. Codes: loan, w, opt, exp, otm, cash (kept with the pick for the 年结).
+// v3.9 (Kiwi 21 Dec): why an option's value moved over one decision: share price, time, IV (each step changes one thing, in that order).
+function s3ODec(o,p0,p1){const j=S3SYM.indexOf(o.sym),mk=(S,iv,q)=>{const pp=Object.assign([],p0);pp[j]=S;pp.o=Object.assign({},q,{iv:Object.assign([],q.iv)});pp.o.iv[j]=iv;return s3Ov1(o,pp);};
+ const v0=s3Ov1(o,p0),v1=s3Ov1(o,p1);if(!p0.o||!p1.o||!p0.o.iv||!p1.o.iv||s3Xp(o,p1.o))return {v0,v1,d:null};
+ const a=mk(p1[j],p0.o.iv[j],p0.o),b=mk(p1[j],p0.o.iv[j],p1.o);return {v0,v1,d:{px:a-v0,t:b-a,iv:v1-b,iv0:p0.o.iv[j],iv1:p1.o.iv[j]}};}
 function s3Coach(M,i,L,acts,ents){const p=M.px[i+1],v=s3Val(L,p),out=[],nm=s=>S3NM[s],pc=x=>Math.round(x*100)+'%';if(!(v>0))return out;
  const bought=acts.filter(c=>c.t==='add').map(c=>c.sym),obuy=acts.filter(c=>c.t==='opt'),H=s3Hv(L,p),loan=s3Loan(L);
  if(ents.some(e=>e.k==='loan')&&loan>0){const need=(loan-L.cash-(L.dep||0))/(H*(1-0.45)),d=H>0?1-need:0;
   out.push({c:'loan',zh:`这一题借了钱：借款 ${usd(loan)}，是户口的 ${pc(loan/v)}${d>0&&d<1?`；持股再跌大约 ${pc(d)}，就会被强制卖出`:''}。守则 ⑥：不借钱买股票。`,en:`You borrowed this time: the loan is ${usd(loan)}, ${pc(loan/v)} of the account${d>0&&d<1?`; if the shares fall about ${pc(d)} more, they will be sold by force`:''}. Rule 6: never borrow to buy stocks.`});}
+ {const p0=M.px[i],ivx=s3Opt(L).filter(o=>p0.o&&p.o&&p0.o.iv&&p.o.iv).map(o=>{const j=S3SYM.indexOf(o.sym);return {o,a:p0.o.iv[j],b:p.o.iv[j]};}).filter(x=>x.a-x.b>=0.10)[0];
+  if(ivx)out.push({c:'iv',zh:`${nm(ivx.o.sym).zh}的 IV 从 ${pc(ivx.a)} 回落到 ${pc(ivx.b)}：期权的时间价值跟着变少，股价没跌，期权也会少值钱。这就是 IV Crush。`,en:`${nm(ivx.o.sym).en}'s IV fell from ${pc(ivx.a)} to ${pc(ivx.b)}: the options' time value shrinks with it, so an option can lose value even when the share price does not fall. This is IV Crush.`});}
  const big=[...new Set(bought)].map(s=>({s,w:(L.sh[s]||0)*p[S3SYM.indexOf(s)]/v})).filter(x=>x.w>0.25).sort((a,b)=>b.w-a.w)[0];
  if(big)out.push({c:'w',zh:`${nm(big.s).zh}现在占户口的 ${pc(big.w)}。守则 ①：不把钱押在一间公司。`,en:`${nm(big.s).en} is now ${pc(big.w)} of the account. Rule 1: never put your money in one company.`});
  const ov=s3Ov(L,p);if(obuy.length&&ov/v>0.05)out.push({c:'opt',zh:`期权现在占户口的 ${pc(ov/v)}。守则 ②：期权最多用户口的一小部分，例如 5%。`,en:`Options are now ${pc(ov/v)} of the account. Rule 2: use only a small part of the account for options, such as 5%.`});
@@ -1604,9 +1610,11 @@ function s3PickFree(ch,acts){const st=S3(),m=st.mo[ch.n],c=m.cur,M=s3Mo(ch),N=M.
  if(last){m.end=Math.round(r.b);m.lo=c.lo;m.picks=c.picks.map((o,j)=>Object.assign({v:c.v[j],o,a:c.ab[j][0],b:c.ab[j][1],pre:c.pre[j]},o<0&&c.fa&&c.fa[j]?{fa:c.fa[j],fc:c.fc&&c.fc[j]||[]}:{}));if(m.first==null)m.first=m.end;m.tries=(m.tries||0)+1;delete m.cur;S3DONE=ch.no;}
  save();const p1=M.px[i+1],ob=$('#s3bar'),nb=document.createElement('div');nb.innerHTML=s3Bar(st.led,p1);const bar=nb.firstChild;bar.style.top=ob.style.top;ob.replaceWith(bar);bar.onclick=()=>s3Panel('hold');
  const eff=x=>`${usd(x.a)} → <b style="color:${pcol(Math.round(x.b)-Math.round(x.a))}">${usd(x.b)}</b>（${pct(x.a>0?x.b/x.a-1:0)}）`;
+ const sg=x=>(x>=0?'+':'−')+'$'+Math.abs(x).toFixed(2),ovl=s3Opt(st.led).map(o=>{const r2=s3ODec(o,p0,p1),t=s3On(o,o.n),dd=r2.d,ch2=(r2.v1-r2.v0)*100*o.n;
+  return `<div class="ltr"><span>${B({zh:`${t.zh}：每股 $${r2.v0.toFixed(2)} → $${r2.v1.toFixed(2)}${dd?`（股价 ${sg(dd.px)}、时间 ${sg(dd.t)}、IV ${Math.round(dd.iv0*100)}%→${Math.round(dd.iv1*100)}% ${sg(dd.iv)}）`:''}`,en:`${t.en}: $${r2.v0.toFixed(2)} → $${r2.v1.toFixed(2)} a share${dd?` (price ${sg(dd.px)}, time ${sg(dd.t)}, IV ${Math.round(dd.iv0*100)}%→${Math.round(dd.iv1*100)}% ${sg(dd.iv)})`:''}`})}</span><span class="r" style="color:${pcol(Math.round(ch2))}">${s3Su(ch2)}</span></div>`;}).join('');
  const mv=S3SYM.filter(s=>(st.led.sh[s]||0)>0||(pre.sh[s]||0)>0).map(s=>{const j=S3SYM.indexOf(s),x=p0[j],y=p1[j];return `<div class="ltr"><span>${B({zh:`${S3NM[s].zh} ${s3P(x)} → ${s3P(y)}`,en:`${S3NM[s].en} ${s3P(x)} → ${s3P(y)}`})}</span><span class="r" style="color:${pcol(y-x)}">${pct(x>0?y/x-1:0)}</span></div>`;}).join('');
  $('#free').innerHTML=`<div class="s3eff" id="eff">💵 ${T('户口','Account')} ${eff(r)}</div><div class="s3trs" id="trs">${s3Lines(r.ents)}</div>${cch.length?`<div class="card" id="coach" style="border:1px solid var(--gold);margin:10px 0"><b style="color:var(--gold)">${T('💡 提醒','💡 Reminder')}</b>${cch.map(x=>`<p style="margin:6px 0">${B(x)}</p>`).join('')}</div>`:''}
- <div class="fb" style="border:1px solid ${pcol(Math.round(r.b)-Math.round(r.a))}"><h4>${T('接下来发生的事','What happened next')}</h4>${sl.ev?`<div style="margin-bottom:8px">${B(sl.ev)}</div>`:''}${mv?`<div class="lsm" style="margin-top:6px">${T('你手上的股票：','Your shares:')}</div>${mv}`:''}</div>
+ <div class="fb" style="border:1px solid ${pcol(Math.round(r.b)-Math.round(r.a))}"><h4>${T('接下来发生的事','What happened next')}</h4>${sl.ev?`<div style="margin-bottom:8px">${B(sl.ev)}</div>`:''}${mv?`<div class="lsm" style="margin-top:6px">${T('你手上的股票：','Your shares:')}</div>${mv}`:''}${ovl?`<div class="lsm" style="margin-top:6px">${T('你手上的期权：','Your options:')}</div>${ovl}`:''}</div>
  <button class="btn" id="nx">${last?T('看月结','See the month-end'):T('下一个决定 →','Next decision →')}</button>`;
  $('#nx').onclick=()=>{if(last)go(ch.no,'end');else{render();toTop();}};}
 // v2.4 「你手上的期权」: on every decision, each option the player holds, with its value now and two buttons. A sale happens BEFORE the decision, at the prices of row i.
