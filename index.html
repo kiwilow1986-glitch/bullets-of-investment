@@ -244,7 +244,7 @@ button,.chcard,summary{touch-action:manipulation;-webkit-tap-highlight-color:tra
 <div class="wrap"><header>
  <div class="brand"><div><h1 id="h1">投资要装的子弹</h1><div class="tag" id="tagl">一关一个词，用故事学会看财报 · Learn to read earnings reports, one word and one story at a time</div></div></div>
  <div class="mag"><div class="lab"><span id="magl">已装子弹 <span class="en-i">Bullets loaded</span></span><b id="bc"></b></div><div class="bl" id="bl"></div></div>
- <div class="ver">版本 Version 1.2.47 · 2026-12-22</div>
+ <div class="ver">版本 Version 1.2.48 · 2026-12-22</div>
 </header></div>
 <nav><div id="tabs"></div></nav>
 <div class="wrap"><main id="view"></main></div>
@@ -1541,7 +1541,7 @@ function s3FRel(d,vs,L,seen){const held=S3SYM.filter(s=>(L.sh[s]||0)>0);if(!held
 const s3FChip=(attr,txt)=>`<button class="qb fchip" ${attr} style="display:inline-block;width:auto;margin:3px;padding:6px 10px">${txt}</button>`;
 function s3FPanel(ch,M,L,i){const p=M.px[i],n=M.n;
  const row=s=>{const j=S3SYM.indexOf(s),h=L.sh[s]||0,N=S3NM[s];
-  return `<div class="qrow"><div class="qlab"><b>${I(N)}</b> <span class="lsm">${s3P(p[j])} · ${T('你有 '+h+' 股','you hold '+h)}</span></div><div id="fl-${s}" style="margin:4px 0;font-weight:700"></div><div style="display:flex;gap:5px">${[-100,-10,-1,1,10,100].map(x=>`<button class="qb fs" data-s="${s}" data-d="${x}" style="flex:1;min-width:0;padding-left:0;padding-right:0">${x>0?'+'+x:'−'+(-x)}</button>`).join('')}</div><div style="display:flex;gap:6px;margin-top:5px">${h>0?`<button class="qb fsall" data-s="${s}" style="flex:1">${T('全部卖出','Sell all')}</button>`:''}<button class="qb fsmax" data-s="${s}" style="flex:1">${T('买到最多','Buy the most')}</button></div></div>`;};
+  return `<div class="qrow"><div class="qlab"><b>${I(N)}</b> <span class="lsm">${s3P(p[j])} · ${T('你有 '+h+' 股','you hold '+h)}</span></div><div id="fl-${s}" style="margin:4px 0;font-weight:700"></div><div style="display:flex;gap:5px">${[-100,-10,-1,1,10,100].map(x=>`<button class="qb fs" data-s="${s}" data-d="${x}" style="flex:1;min-width:0;padding-left:0;padding-right:0">${x>0?'+'+x:'−'+(-x)}</button>`).join('')}</div><div style="display:flex;gap:6px;margin-top:5px">${h>0?`<button class="qb fsall" data-s="${s}" style="flex:1">${T('全部卖出','Sell all')}</button>`:''}<button class="qb fsmax" data-s="${s}" style="flex:1">${T('用现金买到最多','Most with my cash')}</button></div></div>`;};
  return `<div class="card" id="free"><h3 style="margin-top:0">${T('你的交易','Your trades')}</h3>${(M.cap&&M.cap.w>0)||s3OCap(n)?`<p class="lsm" style="color:var(--gold)">${B({zh:'这个月的限额：'+[(M.cap&&M.cap.w>0)?'一间公司最多户口的 '+Math.round(M.cap.w*100)+'%':'',s3OCap(n)?'期权最多户口的 '+Math.round(s3OCap(n)*100)+'%':''].filter(Boolean).join('；')+'。',en:'Limits this month: '+[(M.cap&&M.cap.w>0)?'one company at most '+Math.round(M.cap.w*100)+'% of the account':'',s3OCap(n)?'options at most '+Math.round(s3OCap(n)*100)+'% of the account':''].filter(Boolean).join('; ')+'.'})}</p>`:''}<p class="lsm">${B({zh:'题目只给你参考；买什么、卖什么、多少，由你决定。可以做几笔，最后按「确定」。',en:'The question is for reference only; what to buy or sell, and how much, is your call. Make several trades, then press Confirm.'})}</p>
  <button class="btn ghost" id="fhold" style="margin:6px 0 4px">${T('不买不卖','No trade')}</button>
  <h4>${T('股票','Shares')}</h4>${S3SYM.map(row).join('')}
@@ -1549,7 +1549,7 @@ function s3FPanel(ch,M,L,i){const p=M.px[i],n=M.n;
  <div>${S3SYM.map(s=>s3FChip(`data-os="${s}"`,I(S3NM[s]))).join('')}</div><div>${s3FChip('data-ok="C"','Call')}${s3FChip('data-ok="P"','Put')}</div>
  <div id="fks"></div>
  <div class="lsm" style="margin-top:6px">${T('到期','Expiry')}</div><div>${s3FExps(n).map(m=>s3FChip(`data-fe="${m}"`,m==='d'?T('今天（这个决定后）','Today (after this decision)'):m==='w'?T('这个星期（5 个决定后）','This week (after 5 decisions)'):T(m+' 月底','end of '+S3MN[m-1]))).join('')}</div>
- <div class="qrow"><div class="qlab">${T('一张（100 股）','One contract (100 shares)')}：<b id="fprem"></b></div><div style="display:flex;gap:5px;align-items:center;margin-top:4px"><button class="qb fon" data-d="-10" style="flex:1;min-width:0">−10</button><button class="qb fon" data-d="-1" style="flex:1;min-width:0">−1</button><b class="qv" id="fn" style="flex:1.4;text-align:center"></b><button class="qb fon" data-d="1" style="flex:1;min-width:0">+1</button><button class="qb fon" data-d="10" style="flex:1;min-width:0">+10</button></div><button class="qb" id="fomax" style="margin-top:5px;width:100%">${T('买到最多（照钱和限额）','The most I can (money and limits)')}</button><button class="btn ghost" id="fadd" style="margin:8px 0 0">${T('加入这一笔期权','Add this option')}</button></div>
+ <div class="qrow"><div class="qlab">${T('一张（100 股）','One contract (100 shares)')}：<b id="fprem"></b></div><div style="display:flex;gap:5px;align-items:center;margin-top:4px"><button class="qb fon" data-d="-10" style="flex:1;min-width:0">−10</button><button class="qb fon" data-d="-1" style="flex:1;min-width:0">−1</button><b class="qv" id="fn" style="flex:1.4;text-align:center"></b><button class="qb fon" data-d="1" style="flex:1;min-width:0">+1</button><button class="qb fon" data-d="10" style="flex:1;min-width:0">+10</button></div><button class="qb" id="fomax" style="margin-top:5px;width:100%">${T('用现金买到最多（不借钱）','Most with my cash (no borrowing)')}</button><button class="btn ghost" id="fadd" style="margin:8px 0 0">${T('加入这一笔期权','Add this option')}</button></div>
  <div id="fol"></div>
  <h4>${T('定存','Fixed deposit')}</h4><div class="lsm">${B({zh:`利率一年 ${+(M.depRate*100).toFixed(2)}% · 你的定存 ${usd(L.dep||0)}`,en:`Rate ${+(M.depRate*100).toFixed(2)}% a year · your deposit ${usd(L.dep||0)}`})}</div>
  <p class="lsm">${B({zh:'放进定存的钱，每个决定都会加利息；随时可以取出。有借款的时候，要先还钱，才能放定存。',en:'Money in the fixed deposit earns interest after every decision and can be taken out at any time. While a loan is owed, repay it before depositing.'})}</p>
@@ -1574,8 +1574,11 @@ function s3FWire(ch,M,L,i){const fd=S3FD,n=M.n,box=$('#free');
  // one step of a +/- button (shares or contracts); a hold of 1 second repeats it every 0.12 s until release (Kiwi 21 Dec)
  // v4.1 (Kiwi 22 Dec): fast entry. bmax = the largest value in [lo, hi] that passes (binary search; lo must pass). A long press speeds up ×10 every 8 repeats.
  const canSh=(s,v)=>{const t=JSON.parse(JSON.stringify(fd));t.sh[s]=v;return can(t);};
+ // v4.2 (Kiwi 22 Dec): 「买到最多」 uses the player's own money only: no new loan. Borrowing to buy is done by hand with the + buttons.
+ const own=t=>{const r=s3Apply(M,s3Clone(L),i,s3FActs(t,n));return !r.ents.some(e=>e.k==='note'||e.k==='loan'||((e.k==='buy'||e.k==='opt')&&e.why));};
+ const ownSh=(s,v)=>{const t=JSON.parse(JSON.stringify(fd));t.sh[s]=v;return own(t);};
  const bmax=(ok,lo,hi)=>{while(lo<hi){const m=Math.ceil((lo+hi)/2);if(ok(m))lo=m;else hi=m-1;}return lo;};
- const canOp=k=>{const t=JSON.parse(JSON.stringify(fd)),o={sym:fd.os.sym,kind:fd.os.kind,k:fd.os.k,e:fd.os.e,x:s3FEx(fd.os.e,n,i,M.slots.length),n:k},same=t.op.find(x=>x.sym===o.sym&&x.kind===o.kind&&x.k===o.k&&String(x.e)===String(o.e));if(same)same.n+=k;else t.op.push(o);return s3FOptOk(M,L,i,t)&&can(t);};
+ const canOp=k=>{const t=JSON.parse(JSON.stringify(fd)),o={sym:fd.os.sym,kind:fd.os.kind,k:fd.os.k,e:fd.os.e,x:s3FEx(fd.os.e,n,i,M.slots.length),n:k},same=t.op.find(x=>x.sym===o.sym&&x.kind===o.kind&&x.k===o.k&&String(x.e)===String(o.e));if(same)same.n+=k;else t.op.push(o);return s3FOptOk(M,L,i,t)&&own(t);};
  const step=(b,mul)=>{const ds=b.dataset;if(b.classList.contains('fs')){const s=ds.s,d=+ds.d*(mul||1),h=L.sh[s]||0,cur=fd.sh[s]||0,lo=Math.max(cur,0);let v=Math.max(-h,cur+d);
    if(v>lo&&!canSh(s,v))v=bmax(x=>canSh(s,x),lo,v);fd.mx=fd.mx||{};fd.mx[s]=d>0&&v===cur&&v>=0;fd.sh[s]=v;upd();return true;}
   if(b.classList.contains('fdp')){let v=(fd.dep>=1e11?0:(fd.dep||0))+(+ds.d);v=Math.max(-(L.dep||0),v);fd.dep=v;upd();return true;}
@@ -1586,9 +1589,9 @@ function s3FWire(ch,M,L,i){const fd=S3FD,n=M.n,box=$('#free');
  box.onclick=e=>{const b=e.target.closest('button');if(!b||!box.contains(b))return;const ds=b.dataset;
   if(rep.skip){rep.skip=false;return;}if(step(b))return;
   if(b.classList.contains('fsall')){fd.sh[ds.s]=-(L.sh[ds.s]||0);upd();return;}
-  if(b.classList.contains('fsmax')){const s=ds.s,cur=fd.sh[s]||0,lo=Math.max(cur,0),px=M.px[i][S3SYM.indexOf(s)],hi=lo+Math.ceil(3*Math.max(1,s3Val(L,M.px[i]))/px)+1;const v=bmax(x=>canSh(s,x),lo,hi);fd.mx=fd.mx||{};fd.mx[s]=v===lo;fd.sh[s]=v;upd();return;}
+  if(b.classList.contains('fsmax')){const s=ds.s,cur=fd.sh[s]||0,lo=Math.max(cur,0),px=M.px[i][S3SYM.indexOf(s)],hi=lo+Math.ceil(3*Math.max(1,s3Val(L,M.px[i]))/px)+1;const v=ownSh(s,lo)?bmax(x=>ownSh(s,x),lo,hi):lo;fd.mx=fd.mx||{};fd.mx[s]=v===lo;fd.sh[s]=v;upd();return;}
   if(b.id==='fomax'){const pr=Math.max(0.01,s3Ov1({sym:fd.os.sym,kind:fd.os.kind,k:fd.os.k,exp:s3FEx(fd.os.e,n,i,M.slots.length)},M.px[i]))*100,hi=Math.min(9999,Math.ceil(3*Math.max(1,s3Val(L,M.px[i]))/pr)+1);
-   if(!canOp(1)){s3Confirm({zh:'买不了这一笔',en:'This trade cannot be made'},{zh:'钱不够、超过这个月的期权限额，或者期权已经有 4 笔。',en:'Not enough money, above this month\'s option limit, or 4 option positions are already held.'},T('知道了','OK'),()=>{});return;}fd.os.n=bmax(canOp,1,hi);upd();return;}
+   if(!canOp(1)){s3Confirm({zh:'买不了这一笔',en:'This trade cannot be made'},{zh:'自己的现金不够（「买到最多」不借钱）、超过这个月的期权限额，或者期权已经有 4 笔。',en:'Not enough of your own cash ("the most" never borrows), above this month\'s option limit, or 4 option positions are already held.'},T('知道了','OK'),()=>{});return;}fd.os.n=bmax(canOp,1,hi);upd();return;}
   if(ds.os){fd.os.sym=ds.os;fd.os.k=null;upd();return;}if(ds.ok){fd.os.kind=ds.ok;upd();return;}if(ds.kk){fd.os.k=+ds.kk;upd();return;}if(ds.fe){fd.os.e=ds.fe==='w'||ds.fe==='d'?ds.fe:+ds.fe;upd();return;}
 
   if(b.id==='fadd'){const o={sym:fd.os.sym,kind:fd.os.kind,k:fd.os.k,e:fd.os.e,x:s3FEx(fd.os.e,n,i,M.slots.length),n:fd.os.n},t=JSON.parse(JSON.stringify(fd)),same=t.op.find(x=>x.sym===o.sym&&x.kind===o.kind&&x.k===o.k&&String(x.e)===String(o.e));if(same)same.n+=o.n;else t.op.push(o);
